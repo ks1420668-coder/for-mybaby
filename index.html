@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Rav ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', cursive;
+    background: linear-gradient(120deg,#ff9a9e,#fad0c4);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+.section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:25px;
+    font-size:18px;
+    background:white;
+    color:#ff4b7d;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.message-box{
+    max-width:700px;
+    background:rgba(255,255,255,0.15);
+    padding:25px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+}
+
+.photo-container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+    margin-top:20px;
+}
+
+.photo-container img{
+    width:200px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.photo-container img:hover{
+    transform:scale(1.08);
+}
+
+.hidden{
+    display:none;
+}
+
+/* Floating Hearts */
+.heart{
+    position:fixed;
+    bottom:-10px;
+    animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0);opacity:1;}
+    to{transform:translateY(-100vh);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SECTION 1 -->
+<div class="section" id="first">
+    <h1>Hey Rav ❤️</h1>
+    <p>I made something special for you 😌</p>
+    <button onclick="showQuestion()">Click me</button>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section hidden" id="question">
+    <h2>One honest question ❤️</h2>
+    <p style="font-size:26px;">Smile with your teeth if you love me 😁❤️</p>
+
+    <button onclick="showLove()">I’m smiling 😁</button>
+    <button onclick="moveNo(this)">No 😒</button>
+
+    <p id="tease" class="hidden">
+        Hehe, I know you're smiling right now 😌❤️
+    </p>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section hidden" id="loveSection">
+
+<div class="message-box">
+<h2>Dear Rav ❤️</h2>
+
+<p>
+You are the most beautiful person, inside and out.
+Even though we have our hard times and kaafi nok-jhok,
+my love for you never fades.
+
+<br><br>
+
+• I will never make you feel bad about yourself  
+<br>
+• I will always love you (good & bad days both)  
+<br>
+• I will always prioritise you  
+<br>
+• I will never let you down  
+<br>
+• I will never break your trust  
+<br>
+• I will always choose YOU ❤️  
+
+<br><br>
+
+My life is yours. I am yours.  
+<b>FOR-EVER ❤️</b>
+</p>
+
+<button onclick="showSurprise()">Click for surprise 🎁</button>
+
+<p id="surpriseText" class="hidden" style="font-size:22px;margin-top:15px;">
+You are stuck with me forever now 😌❤️  
+I love you endlessly.
+</p>
+
+</div>
+
+<div class="photo-container">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+</div>
+
+</div>
+
+<script>
+
+function showQuestion(){
+    document.getElementById("first").classList.add("hidden");
+    document.getElementById("question").classList.remove("hidden");
+}
+
+function showLove(){
+    document.getElementById("question").classList.add("hidden");
+    document.getElementById("loveSection").classList.remove("hidden");
+}
+
+function moveNo(btn){
+    btn.style.position="absolute";
+    btn.style.top=Math.random()*80+"%";
+    btn.style.left=Math.random()*80+"%";
+    document.getElementById("tease").classList.remove("hidden");
+}
+
+function showSurprise(){
+    document.getElementById("surpriseText").classList.remove("hidden");
+}
+
+/* Floating hearts */
+setInterval(function(){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"%";
+    heart.style.fontSize=(Math.random()*20+10)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},400);
+
+</script>
+
+</body>
+</html>
